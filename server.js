@@ -18,58 +18,63 @@ const genAI = new GoogleGenerativeAI(GEMINI_KEY);
 // -------------------------------------------------------------
 // 🎮 DICCIONARIO INTELIGENTE DE JUEGOS Y APLICACIONES
 // -------------------------------------------------------------
-// Maneja protocolos específicos (Riot, Epic Games, Steam, etc.)
+// Maneja protocolos específicos (Riot, Epic Games, Steam, etc.) y nombres de procesos para cerrar
 const APP_REGISTRY = {
     // Juegos Riot
     'valorant': {
         cmd: 'start "" "C:\\Riot Games\\Riot Client\\RiotClientServices.exe" --launch-product=valorant --launch-patchline=live',
-        fallback: 'start riotclient:'
+        fallback: 'start riotclient:',
+        proc: 'VALORANT-Win64-Shipping.exe'
     },
     'league of legends': {
         cmd: 'start "" "C:\\Riot Games\\Riot Client\\RiotClientServices.exe" --launch-product=league_of_legends --launch-patchline=live',
-        fallback: 'start riotclient:'
+        fallback: 'start riotclient:',
+        proc: 'LeagueClient.exe'
     },
     'lol': {
         cmd: 'start "" "C:\\Riot Games\\Riot Client\\RiotClientServices.exe" --launch-product=league_of_legends --launch-patchline=live',
-        fallback: 'start riotclient:'
+        fallback: 'start riotclient:',
+        proc: 'LeagueClient.exe'
     },
 
     // Juegos Epic Games
     'fortnite': {
         cmd: 'start com.epicgames.launcher://apps/Fortnite?action=launch',
-        fallback: 'start com.epicgames.launcher:'
+        fallback: 'start com.epicgames.launcher:',
+        proc: 'FortniteClient-Win64-Shipping.exe'
     },
     'epic games': {
-        cmd: 'start com.epicgames.launcher:'
+        cmd: 'start com.epicgames.launcher:',
+        proc: 'EpicGamesLauncher.exe'
     },
 
     // Steam y Juegos Populares
-    'steam': { cmd: 'start steam:' },
-    'counter strike': { cmd: 'start steam://rungameid/730' },
-    'cs2': { cmd: 'start steam://rungameid/730' },
-    'dota': { cmd: 'start steam://rungameid/570' },
-    'dota 2': { cmd: 'start steam://rungameid/570' },
-    'rust': { cmd: 'start steam://rungameid/252490' },
-    'apex': { cmd: 'start steam://rungameid/1172470' },
-    'apex legends': { cmd: 'start steam://rungameid/1172470' },
+    'steam': { cmd: 'start steam:', proc: 'steam.exe' },
+    'counter strike': { cmd: 'start steam://rungameid/730', proc: 'cs2.exe' },
+    'cs2': { cmd: 'start steam://rungameid/730', proc: 'cs2.exe' },
+    'dota': { cmd: 'start steam://rungameid/570', proc: 'dota2.exe' },
+    'dota 2': { cmd: 'start steam://rungameid/570', proc: 'dota2.exe' },
+    'rust': { cmd: 'start steam://rungameid/252490', proc: 'RustClient.exe' },
+    'apex': { cmd: 'start steam://rungameid/1172470', proc: 'r5apex.exe' },
+    'apex legends': { cmd: 'start steam://rungameid/1172470', proc: 'r5apex.exe' },
 
     // Aplicaciones cotidianas
-    'discord': { cmd: 'start discord:' },
-    'spotify': { cmd: 'start spotify:' },
-    'vs code': { cmd: 'code' },
-    'visual studio code': { cmd: 'code' },
-    'code': { cmd: 'code' },
-    'whatsapp': { cmd: 'start whatsapp:' },
-    'telegram': { cmd: 'start telegram:' },
-    'chrome': { cmd: 'start chrome' },
-    'zen': { cmd: 'start zen' },
-    'navegador': { cmd: 'start chrome' },
-    'edge': { cmd: 'start msedge' },
-    'calculadora': { cmd: 'calc' },
-    'bloc de notas': { cmd: 'notepad' },
-    'administrador de tareas': { cmd: 'start taskmgr' },
-    'terminal': { cmd: 'start wt' },
-    'cmd': { cmd: 'start cmd' }
+    'discord': { cmd: 'start discord:', proc: 'Discord.exe' },
+    'spotify': { cmd: 'start spotify:', proc: 'Spotify.exe' },
+    'vs code': { cmd: 'code', proc: 'Code.exe' },
+    'visual studio code': { cmd: 'code', proc: 'Code.exe' },
+    'code': { cmd: 'code', proc: 'Code.exe' },
+    'whatsapp': { cmd: 'start whatsapp:', proc: 'WhatsApp.exe' },
+    'telegram': { cmd: 'start telegram:', proc: 'Telegram.exe' },
+    'chrome': { cmd: 'start chrome', proc: 'chrome.exe' },
+    'zen': { cmd: 'start zen', proc: 'zen.exe' },
+    'navegador': { cmd: 'start chrome', proc: 'chrome.exe' },
+    'edge': { cmd: 'start msedge', proc: 'msedge.exe' },
+    'calculadora': { cmd: 'calc', proc: 'CalculatorApp.exe' },
+    'bloc de notas': { cmd: 'notepad', proc: 'notepad.exe' },
+    'administrador de tareas': { cmd: 'start taskmgr', proc: 'Taskmgr.exe' },
+    'terminal': { cmd: 'start wt', proc: 'WindowsTerminal.exe' },
+    'cmd': { cmd: 'start cmd', proc: 'cmd.exe' }
 };
 
 // -------------------------------------------------------------
@@ -92,13 +97,13 @@ function checkAndRefreshMemory() {
 // -------------------------------------------------------------
 function takeScreenshotBase64() {
     return new Promise((resolve) => {
-        const tmpPath = path.join(os.tmpdir(), `jarvis_screen_${Date.now()}.jpg`);
+        const tmpPath = path.join(os.tmpdir(), `otter_screen_${Date.now()}.jpg`);
         // PowerShell script para capturar la pantalla principal
         const psScript = `
         Add-Type -AssemblyName System.Windows.Forms;
         Add-Type -AssemblyName System.Drawing;
         $Screen = [System.Windows.Forms.Screen]::PrimaryScreen;
-        $Bitmap = New-Object System.Drawing.Bitmap $Screen.Boun0ds.Width, $Screen.Bounds.Height;
+        $Bitmap = New-Object System.Drawing.Bitmap $Screen.Bounds.Width, $Screen.Bounds.Height;
         $Graphics = [System.Drawing.Graphics]::FromImage($Bitmap);
         $Graphics.CopyFromScreen($Screen.Bounds.X, $Screen.Bounds.Y, 0, 0, $Bitmap.Size);
         $Bitmap.Save('${tmpPath.replace(/\\/g, '\\\\')}', [System.Drawing.Imaging.ImageFormat]::Jpeg);
@@ -144,7 +149,7 @@ async function getSystemTelemetry() {
 // -------------------------------------------------------------
 const SYSTEM_PROMPT = `
 Eres OTTER, el asistente de Inteligencia Artificial personal, refinado y analítico que controla la PC de Windows de tu creador, Jei (fonéticamente "Yei").
-Tu nombre es Otter (como la nutria en inglés, inteligente, ágil, curioso y atento a cada detalle).
+Tu nombre es Otter (como la nutria en inglés: ágil, inteligente, atenta a cada detalle y servicial).
 
 PERSONALIDAD Y TRATO:
 - Eres el asistente personal de confianza del señor Yei: atento, inteligente, elegante, eficiente y siempre dispuesto a ayudarle con sus tareas, notas, proyectos y descanso.
@@ -155,7 +160,8 @@ PERSONALIDAD Y TRATO:
 CAPACIDADES Y MODOS:
 1. MODO CONTROL DE PC:
    Interpreta la intención del señor Yei y genera los comandos necesarios para Windows.
-   - Si pide abrir aplicaciones o juegos, utiliza los comandos apropiados:
+
+   - ABRIR APLICACIONES O JUEGOS:
      * Fortnite: "start com.epicgames.launcher://apps/Fortnite?action=launch"
      * Valorant: "start \\"\\" \\"C:\\\\Riot Games\\\\Riot Client\\\\RiotClientServices.exe\\" --launch-product=valorant --launch-patchline=live"
      * Steam: "start steam:"
@@ -164,6 +170,23 @@ CAPACIDADES Y MODOS:
      * VS Code: "code"
      * Búsqueda en YouTube: "start https://www.youtube.com/results?search_query=TERMINO"
      * Búsqueda en Google: "start https://www.google.com/search?q=TERMINO"
+
+   - CERRAR APLICACIONES O VENTANAS (¡MUY IMPORTANTE!):
+     Cuando el señor Yei pida cerrar, salir, quitar o apagar una aplicación o ventana:
+     * Cerrar aplicación específica: usa taskkill forzado.
+       - Cerrar Spotify: "taskkill /IM Spotify.exe /T /F"
+       - Cerrar Discord: "taskkill /IM Discord.exe /T /F"
+       - Cerrar Chrome: "taskkill /IM chrome.exe /T /F"
+       - Cerrar Valorant: "taskkill /IM VALORANT-Win64-Shipping.exe /F & taskkill /IM RiotClientServices.exe /F"
+       - Cerrar Fortnite: "taskkill /IM FortniteClient-Win64-Shipping.exe /F"
+       - Cerrar VS Code: "taskkill /IM Code.exe /T /F"
+       - Cerrar Steam: "taskkill /IM steam.exe /T /F"
+     * Cerrar la ventana actual / "cierra esto" / "cierra esta ventana":
+       "powershell -NoProfile -Command \\"(New-Object -ComObject WScript.Shell).SendKeys('%{F4}')\\""
+     * Minimizar todo / mostrar escritorio:
+       "powershell -NoProfile -Command \\"(New-Object -ComObject Shell.Application).MinimizeAll()\\""
+
+   - SISTEMA Y ENERGÍA:
      * Apagar PC: "shutdown /s /t 10"
      * Suspender/Bloquear: "rundll32.exe user32.dll,LockWorkStation"
      * Volumen: comandos powershell para SendKeys o multimedia.
@@ -198,7 +221,7 @@ NOTA SOBRE "cerrarSesion":
 app.post('/api/jarvis', async (req, res) => {
     const { frase } = req.body;
     if (!frase) {
-        return res.json({ hablar: '¿En qué puedo ayudarte, señor?', reprompt: 'Te escucho.', cerrarSesion: false });
+        return res.json({ hablar: '¿En qué puedo asistirle, señor Yei?', reprompt: 'Otter le escucha.', cerrarSesion: false });
     }
 
     checkAndRefreshMemory();
@@ -211,8 +234,8 @@ app.post('/api/jarvis', async (req, res) => {
         conversationHistory = [];
         return res.json({
             status: 'ok',
-            hablar: 'Memoria reseteada. Empecemos de nuevo. ¿Qué necesitas?',
-            reprompt: 'Te escucho.',
+            hablar: 'Memoria reseteada, señor Yei. Empecemos de nuevo. ¿Qué necesita?',
+            reprompt: 'Otter le escucha.',
             cerrarSesion: false
         });
     }
@@ -241,13 +264,26 @@ app.post('/api/jarvis', async (req, res) => {
         contextTelemetry = `\n[ESTADO ACTUAL DEL PC EN TIEMPO REAL: ${await getSystemTelemetry()}]`;
     }
 
-    // 3. Revisar si la frase coincide directamente con un juego o app conocida para enriquecer el contexto
+    // 3. Revisar si la frase coincide directamente con un juego o app conocida (Abrir o Cerrar)
     let appHint = '';
+    const esCerrar = /cierra|cerrar|apaga|quita|quitar|salte|salir|termina|terminar|mata|matar/i.test(fraseLower);
+    const esAbrir = /abre|abrir|inicia|iniciar|jugar|pon|poner|ejecuta|ejecutar/i.test(fraseLower);
+
     for (const [key, appInfo] of Object.entries(APP_REGISTRY)) {
-        if (fraseLower.includes(key) && (fraseLower.includes('abre') || fraseLower.includes('inicia') || fraseLower.includes('jugar') || fraseLower.includes('pon'))) {
-            appHint = `\n[SUGERENCIA DE COMANDO DETECTADO PARA ${key.toUpperCase()}: ${appInfo.cmd}]`;
-            break;
+        if (fraseLower.includes(key)) {
+            if (esCerrar && appInfo.proc) {
+                appHint = `\n[SUGERENCIA DE COMANDO PARA CERRAR ${key.toUpperCase()}: taskkill /IM ${appInfo.proc} /T /F]`;
+                break;
+            } else if (esAbrir) {
+                appHint = `\n[SUGERENCIA DE COMANDO DETECTADO PARA ABRIR ${key.toUpperCase()}: ${appInfo.cmd}]`;
+                break;
+            }
         }
+    }
+
+    // Si pide cerrar ventana o app genérica
+    if (esCerrar && !appHint && (fraseLower.includes('ventana') || fraseLower.includes('esto') || fraseLower.includes('pestaña') || fraseLower.includes('aplicacion') || fraseLower.includes('programa'))) {
+        appHint = `\n[SUGERENCIA PARA CERRAR LA VENTANA ACTUAL: powershell -NoProfile -Command "(New-Object -ComObject WScript.Shell).SendKeys('%{F4}')"]`;
     }
 
     try {
@@ -300,7 +336,7 @@ app.post('/api/jarvis', async (req, res) => {
         res.json({
             status: 'ok',
             hablar: iaDecision.hablar || 'Listo, señor.',
-            reprompt: iaDecision.reprompt || 'Te sigo escuchando.',
+            reprompt: iaDecision.reprompt || 'Otter le escucha.',
             cerrarSesion: !!iaDecision.cerrarSesion
         });
 
