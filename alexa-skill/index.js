@@ -82,10 +82,10 @@ const ComandoLibreIntentHandler = {
 };
 
 const GREETINGS = [
-    'Sistemas JARVIS en línea. ¿En qué vamos a trabajar el día de hoy, señor Yei?',
-    'Todos los sistemas operativos, señor. ¿Cómo estuvo su jornada el día de hoy?',
-    'Bienvenido de vuelta, señor Yei. ¿Qué planes tenemos preparados para hoy?',
-    'A su servicio, señor. ¿Cómo le fue hoy y qué proyectos retomamos?'
+    'Sistemas Otter en línea. ¿En qué vamos a trabajar el día de hoy, señor Yei?',
+    'Otter a su servicio, señor. ¿Cómo estuvo su jornada el día de hoy?',
+    'Bienvenido de vuelta, señor Yei. Otter reportándose. ¿Qué planes tenemos para hoy?',
+    'A sus órdenes, señor. ¿Cómo le fue hoy y qué notas o proyectos revisamos?'
 ];
 
 const LaunchRequestHandler = {

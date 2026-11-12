@@ -31,7 +31,10 @@
                         "hablemos de {frase}",
                         "hablemos en {frase}",
                         "mira {frase}",
-                        "revisa {frase}"
+                        "revisa {frase}",
+                        "otter {frase}",
+                        "dile a otter que {frase}",
+                        "pregunta a otter {frase}"
                     ]
                 }
             ],
