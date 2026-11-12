@@ -1,7 +1,7 @@
-# 🧠 Manual Maestro de Instalación, Configuración y Arquitectura: JARVIS v2.0
+# 🦦 Manual Maestro de Instalación, Configuración y Arquitectura: OTTER v2.0
 > **Control Total de PC mediante IA con Alexa + Google Gemini 1.5 Flash + Visión + Modo Live + ngrok**
 
-Este documento contiene la **guía paso a paso desde cero** para instalar, configurar y poner en marcha todo el sistema sin omitir ningún detalle.
+Este documento contiene la **guía paso a paso desde cero** para instalar, configurar y poner en marcha todo el sistema de tu asistente personal **Otter**.
 
 ---
 
@@ -159,12 +159,14 @@ Para que no tengas que abrir nada manualmente cada vez que enciendas tu computad
 
 ## 5. Guía de Uso y Comandos Reales de Voz
 
-### Control de Programas y Videojuegos
-* *"Alexa, dile a mi compu que abra Valorant"* $\rightarrow$ Ejecuta el Riot Client con los parámetros de lanzamiento de Valorant.
-* *"Alexa, dile a mi compu que abra Fortnite"* $\rightarrow$ Lanza el protocolo directo de Epic Games Launcher para Fortnite.
-* *"Alexa, dile a mi compu que abra Spotify y ponga música para programar"*.
-* *"Alexa, dile a mi compu que abra VS Code"*.
-* *"Alexa, dile a mi compu que busque tutoriales de Python en YouTube"*.
+### Control de Programas, Videojuegos y Cierre de Ventanas
+* *"Otter, dile a mi compu que abra Valorant"* $\rightarrow$ Ejecuta el Riot Client con los parámetros de lanzamiento de Valorant.
+* *"Otter, cierra Spotify"* $\rightarrow$ Mata el proceso `Spotify.exe` en segundo plano.
+* *"Otter, cierra esta ventana"* o *"Cierra esto"* $\rightarrow$ Envía `Alt + F4` a la ventana activa.
+* *"Otter, minimiza todo"* $\rightarrow$ Muestra el escritorio limpio.
+* *"Otter, dile a mi compu que abra Fortnite"* $\rightarrow$ Lanza el protocolo directo de Epic Games Launcher para Fortnite.
+* *"Otter, abre Spotify y pon música para programar"*.
+* *"Otter, abre VS Code"* y luego *"Otter, cierra VS Code"*.
 
 ### Visión en Tiempo Real (Ojos) y Telemetría
 * *"Alexa, dile a mi compu: ¿cómo está el rendimiento del equipo?"* $\rightarrow$ Consulta el uso de CPU, RAM ocupada y discos libres.

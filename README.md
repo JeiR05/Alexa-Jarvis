@@ -1,8 +1,8 @@
-# 🧠 Proyecto JARVIS v2.0: Control Total de tu PC mediante IA (Alexa + Gemini 1.5 Flash + Visión + Modo Live)
+# 🦦 Proyecto OTTER v2.0: Control Total de tu PC mediante IA (Alexa + Gemini 1.5 Flash + Visión + Modo Live)
 
-Bienvenido al repositorio del **Proyecto JARVIS v2.0**. Este sistema transforma cualquier dispositivo con Amazon Alexa en un asistente inteligente avanzado conectado en tiempo real a una PC con Windows. 
+Bienvenido al repositorio del **Proyecto OTTER v2.0**. Este sistema transforma cualquier dispositivo con Amazon Alexa en un asistente inteligente avanzado conectado en tiempo real a una PC con Windows. 
 
-A diferencia de las asistentes de voz tradicionales, este sistema integra **Gemini 1.5 Flash**, **memoria conversacional continua**, **capacidad de visión (ojos en la pantalla)**, **telemetría de hardware** y **soporte para lanzadores de videojuegos complejos (Riot, Epic Games, Steam)**.
+A diferencia de las asistentes de voz tradicionales, este sistema integra **Gemini 1.5 Flash**, **memoria conversacional continua**, **capacidad de visión (ojos en la pantalla)**, **telemetría de hardware**, **cierre forzado de procesos/ventanas (taskkill y Alt+F4)** y **soporte para lanzadores de videojuegos complejos (Riot, Epic Games, Steam)**.
 
 ---
 
