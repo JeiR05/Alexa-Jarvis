@@ -1,0 +1,19 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Variables de entorno y credenciales privadas (¡NUNCA subir a GitHub!)
+.env
+.env.local
+
+# Binarios y ejecutables temporales
+ngrok.exe
+*.exe
+
+# Logs y temporales de SO
+*.log
+Thumbs.db
+.DS_Store
+

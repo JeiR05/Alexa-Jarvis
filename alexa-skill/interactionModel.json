@@ -1,0 +1,41 @@
+{
+    "interactionModel": {
+        "languageModel": {
+            "invocationName": "mi compu",
+            "intents": [
+                { "name": "AMAZON.CancelIntent", "samples": [] },
+                { "name": "AMAZON.HelpIntent", "samples": [] },
+                { "name": "AMAZON.StopIntent", "samples": [] },
+                {
+                    "name": "ComandoLibreIntent",
+                    "slots": [
+                        { "name": "frase", "type": "AMAZON.SearchQuery" }
+                    ],
+                    "samples": [
+                        "que {frase}",
+                        "dile que {frase}",
+                        "quiero que {frase}",
+                        "necesito que {frase}",
+                        "haz {frase}",
+                        "ejecuta {frase}",
+                        "por favor {frase}",
+                        "busca {frase}",
+                        "abre {frase}",
+                        "dime {frase}",
+                        "como {frase}",
+                        "practice {frase}",
+                        "talk {frase}",
+                        "say {frase}",
+                        "ayudame con {frase}",
+                        "vamos a {frase}",
+                        "hablemos de {frase}",
+                        "hablemos en {frase}",
+                        "mira {frase}",
+                        "revisa {frase}"
+                    ]
+                }
+            ],
+            "types": []
+        }
+    }
+}

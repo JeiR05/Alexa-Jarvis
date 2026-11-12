@@ -1,0 +1,26 @@
+{
+  "name": "jarvis-alexa-pc",
+  "version": "1.0.0",
+  "description": "Proyecto JARVIS: Control Total de tu PC mediante IA (Alexa + Gemini 1.5 Flash + Node.js)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "alexa",
+    "jarvis",
+    "gemini",
+    "automation",
+    "windows"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "dotenv": "^18.0.10",
+    "express": "^4.21.2",
+    "screenshot-desktop": "^1.15.8",
+    "systeminformation": "^5.33.19"
+  }
+}
