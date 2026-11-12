@@ -86,10 +86,10 @@ const LaunchRequestHandler = {
         return Alexa.getRequestType(h.requestEnvelope) === 'LaunchRequest';
     },
     async handle(h) {
-        // Al iniciar la skill, saluda y queda escuchando directamente
+        // Saludo personalizado con pronunciación fonética correcta para Jei
         return h.responseBuilder
-            .speak('Sistemas JARVIS en línea. Adelante.')
-            .reprompt('¿Qué deseas hacer?')
+            .speak('Sistemas JARVIS en línea. ¿En qué vamos a trabajar el día de hoy, Yei?')
+            .reprompt('Te escucho, Yei. ¿Qué hacemos hoy?')
             .getResponse();
     }
 };
