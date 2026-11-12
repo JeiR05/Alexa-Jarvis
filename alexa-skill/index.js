@@ -81,15 +81,24 @@ const ComandoLibreIntentHandler = {
     }
 };
 
+const GREETINGS = [
+    'Sistemas JARVIS en línea. ¿En qué vamos a trabajar el día de hoy, señor Yei?',
+    'Todos los sistemas operativos, señor. ¿Cómo estuvo su jornada el día de hoy?',
+    'Bienvenido de vuelta, señor Yei. ¿Qué planes tenemos preparados para hoy?',
+    'A su servicio, señor. ¿Cómo le fue hoy y qué proyectos retomamos?'
+];
+
 const LaunchRequestHandler = {
     canHandle(h) {
         return Alexa.getRequestType(h.requestEnvelope) === 'LaunchRequest';
     },
     async handle(h) {
-        // Saludo personalizado con pronunciación fonética correcta para Jei
+        // Saludo dinámico y elegante al puro estilo JARVIS de Tony Stark
+        const saludo = GREETINGS[Math.floor(Math.random() * GREETINGS.length)];
+
         return h.responseBuilder
-            .speak('Sistemas JARVIS en línea. ¿En qué vamos a trabajar el día de hoy, Yei?')
-            .reprompt('Te escucho, Yei. ¿Qué hacemos hoy?')
+            .speak(saludo)
+            .reprompt('¿Qué órdenes tiene para hoy, señor?')
             .getResponse();
     }
 };
